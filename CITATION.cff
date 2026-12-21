@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this analysis, please cite the Zenodo preprint."
+title: "Reconstructing the TESS Sector 46 dip of TIC 27550937"
+authors:
+  - family-names: Darshan
+    given-names: Apoorv
+    orcid: "https://orcid.org/0009-0006-8989-0151"
+repository-code: "https://github.com/apoorvdarshan/tess-iris-transit"
+preferred-citation:
+  type: generic
+  title: "An Apparent Transit of TIC 27550937 Linked to Asteroid (7) Iris over 300 TESS Pixels Away"
+  authors:
+    - family-names: Darshan
+      given-names: Apoorv
+      orcid: "https://orcid.org/0009-0006-8989-0151"
+  year: 2026
+  date-published: "2026-12-21"
+  publisher:
+    name: Zenodo
+  notes: "Preprint"
+  doi: "10.5281/zenodo.25481443"
+  url: "https://zenodo.org/records/25481443"

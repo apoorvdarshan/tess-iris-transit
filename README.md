@@ -2,7 +2,7 @@
 
 **Preprint · Apoorv Darshan · 21 December 2026 · No peer review.** The apparent 1.90% dip is consistent with an excessive correction applied to two detector columns as asteroid (7) Iris passed 313 rows from the star. The result concerns one event in TESS Sector 46.
 
-[Explore the light curve](https://apoorvdarshan.github.io/tess-iris-transit/) · [Read the preprint](paper/iris.pdf) · [AASTeX source](paper/iris.tex) · [Figure data](paper/series.csv) · [Control windows](paper/controls.csv) · [Column comparisons](paper/sweep.csv)
+[Explore the light curve](https://apoorvdarshan.github.io/tess-iris-transit/) · [Preprint PDF](paper/iris.pdf) · [Zenodo record](https://doi.org/10.5281/zenodo.25481443) · [AASTeX source](paper/iris.tex) · [Figure data](paper/series.csv) · [Control windows](paper/controls.csv) · [Column comparisons](paper/sweep.csv)
 
 The main test subtracts off-star rows separately in each detector column. It reduces the dip to 0.037%, while recovering 1.878 percentage points of an injected 1.90% stellar dip. [Pixel tests](pixel/analysis.md) · [Two-minute calibration data](paper/collateral.csv) · [Geometry audit](controls/NOTE.md) · [Prior work](literature/notes.md) · [Review of the earlier survey estimates](review/photometry.md)
 
@@ -43,7 +43,9 @@ The [Horizons response](inputs/horizons.json) records JPL solution 144 for (7) I
 
 ## Citation and credit
 
-Darshan, Apoorv (2026). *An Apparent Transit of TIC 27550937 Linked to Asteroid (7) Iris over 300 TESS Pixels Away*. [Preprint](paper/iris.pdf). [ORCID](https://orcid.org/0009-0006-8989-0151). The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original TESS and JPL products retain their source terms.
+Darshan, Apoorv (2026). *An Apparent Transit of TIC 27550937 Linked to Asteroid (7) Iris over 300 TESS Pixels Away* [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25481443
+
+[ORCID](https://orcid.org/0009-0006-8989-0151) · [Code and data at publication](https://github.com/apoorvdarshan/tess-iris-transit/tree/7a7d81a9b5e00afd81e5308f463118af7c86d723). The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original TESS and JPL products retain their source terms.
 
 The [Planet Hunters TESS comment by mase22](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2112/2327374?comment=3819828) identified the detector symptom in January 2022. TESS documentation describes the general issue. This analysis links the event to (7) Iris and estimates the loss using other pixels. The [literature search](literature/IRIS-SCIX.md) cannot establish absolute priority. OpenAI GPT-6.3 Astra via OpenCode assisted with research, analysis code, interpretation, plots and writing.
 
