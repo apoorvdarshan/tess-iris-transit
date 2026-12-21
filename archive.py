@@ -62,7 +62,7 @@ def strip(row, snapshot):
     assert hashlib.sha256(block).hexdigest() == row["sha"]
     assert [h[k] for k in ("CAMERA", "CCD", "DQUALITY", "BFROWS", "BFROWE", "SMROWS", "SMROWE")] == [
         1, 1, 0, 2049, 2058, 2059, 2068]
-    return h.tostring(), np.frombuffer(block, dtype=">i4").reshape(60, 2136)[:, 1380:1430]
+    return h.tostring(), np.frombuffer(block, dtype=">i4").reshape(60, 2136)
 
 
 def extract(snapshot):
@@ -73,8 +73,13 @@ def extract(snapshot):
         targets = list(csv.DictReader(f))
     assert len(frames) == 97 and len(targets) == 5
     headers, counts = zip(*(strip(row, snapshot) for row in frames))
-    # Store only a narrow strip and a short interval of each target stamp.
-    output = dict(headers=np.asarray(headers, dtype="S"), counts=np.stack(counts))
+    # Locate peaks before cropping for the photometric tests.
+    full = np.stack(counts)
+    edge = full[:, :40, 44:2092]
+    changes = edge - np.median(edge, axis=0)
+    peak = changes.reshape(len(full), -1).argmax(1)
+    output = dict(headers=np.asarray(headers, dtype="S"), counts=full[:, :, 1380:1430],
+                  edge_peaks=np.c_[peak % 2048 + 45, peak // 2048 + 2019])
     for row in targets:
         tid = row["tic"]
         content = ((snapshot / "follow" / f"tp{tid}_46.fits").read_bytes()
@@ -89,12 +94,17 @@ def extract(snapshot):
             output[f"{tid}_mask"] = (hd[2].data & 2) > 0
             output[f"{tid}_meta"] = [h["1CRV5P"], h["2CRV5P"],
                                      h["GAINC"] / (h["INT_TIME"] * h["NREADOUT"])]
-            # Only the central camera is needed for the sector-wide controls.
+            # Retain full-sector pixels for the injection and reference image.
             if tid == "27550937":
                 m = output[f"{tid}_mask"]
                 good = (tab["QUALITY"] == 0) & np.isfinite(tab["TIME"])
                 output["sector_t"] = tab["TIME"][good]
                 output["sector_f"] = tab["FLUX"][good][:, m].astype(float).mean(1)
+                output["sector_flux"] = tab["FLUX"][good]
+                output["sector_raw"] = tab["RAW_CNTS"][good]
+                assert h["1CRVL5"] == h["RA_OBJ"] and h["2CRVL5"] == h["DEC_OBJ"]
+                output["stellar"] = [h["CROWDSAP"], h["FLFRCSAP"],
+                                     h["1CRPX5"] - 1, h["2CRPX5"] - 1]
     np.savez_compressed(CACHE / "extract.npz", **output)
 
 

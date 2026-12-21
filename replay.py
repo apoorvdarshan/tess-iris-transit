@@ -36,7 +36,11 @@ def track(data):
     coord = np.c_[np.interp(utc, jd, ra), np.interp(utc, jd, dec)]
     xy = np.array([WCS(h, naxis=2).all_world2pix([p], 1)[0] for h, p in zip(headers, coord)])
     gain = np.array([h["GAINC"] / (86400 * h["LIVETIME"]) for h in headers])
-    return utc, 24 * (utc - jd[len(jd)//2]), xy, gain
+    t = data[TARGET + "_TIME"]
+    center = Time(2457000 + T0 - np.interp(T0, t, data[TARGET + "_TIMECORR"]),
+                  format="jd", scale="tdb").utc
+    print("Spacecraft UTC at catalog center:", center.iso)
+    return utc, 24 * (utc - center.jd), xy, gain
 
 
 def excess(hour, values, span=8):
@@ -128,12 +132,12 @@ def camera(data, utc, hour, gain):
         columns = np.median(delta[:, safe], axis=1)
         estimates.append(np.median(columns[:, abs(col - 1405.5) > 3], axis=1)
                          - columns[:, affected].mean(1))
-    peer = np.mean(estimates, axis=0) + excess(hour, sky)
+    peer = np.mean(estimates, axis=0)
     z = data["counts"].astype(float) * gain[:, None, None]
     column_sweep(data, utc, np.median(z[:, 40:50], axis=1))
     smear = differential(excess(hour, np.median(z[:, 40:50], axis=1)))
     science = differential(np.median(excess(hour, z[:, :16]), axis=1))
-    return flux, peer, smear, science, z
+    return flux, sky, peer, smear, science, z
 
 
 def sector_controls(data):
@@ -187,7 +191,7 @@ def plot(h, xy, smear, target, model, peer):
     b.scatter(h, target, color=navy, s=9, label="TIC 27550937", zorder=3)
     b.plot(h, model, color=rust, lw=1.45, label="Raw estimate")
     b.plot(h, peer, color=teal, lw=1.3, ls="--", label="Other stamps")
-    b.set_title("(b) Aperture loss", loc="left", size=10)
+    b.set_title("(b) Loss before sky subtraction", loc="left", size=10)
     b.set_ylabel("Loss (%)")
     b.set_ylim(min(-1.4, min(target)-.15), max(4.7, max(target)+.2))
     b.legend(loc="upper left", frameon=False, fontsize=8.2)
@@ -202,11 +206,13 @@ def main():
     with np.load(HOME / ".cache/extract.npz") as data:
         sector_controls(data)
         utc, h, xy, gain = track(data)
-        flux, peer, smear, science, z = camera(data, utc, h, gain)
+        flux, sky, peer, smear, science, z = camera(data, utc, h, gain)
+        px = data["edge_peaks"]
     im = z[:, :40] - np.median(z[:, :40], axis=0)
     peak = im.reshape(len(h), -1).argmax(1)
-    px = np.c_[peak % 50 + 1381, peak // 50 + 2019]
+    narrow = np.c_[peak % 50 + 1381, peak // 50 + 2019]
     on = xy[:, 1] <= 2058.5
+    assert np.array_equal(px[on], narrow[on])
     dist = np.linalg.norm(px - xy, axis=1)
     assert on.sum() == 64 and dist[on].max() < .71
     print("On detector, buffer, max error:", on.sum(), (on & (xy[:, 1] > 2048.5)).sum(), dist[on].max())
@@ -214,7 +220,9 @@ def main():
     core = abs(h) < 1.368
     outer = (abs(h) > 2.47) & (abs(h) < 8)
     scale = 100 / np.median(flux[outer])
-    target = -excess(h, flux) * scale
+    sap = -excess(h, flux) * scale
+    target = -excess(h, flux + sky) * scale
+    print("Sky-subtracted target loss (%):", sap[core].mean())
     net = (smear - science) * scale
     model = net[:, AP].mean(1)
     peer *= scale
@@ -231,13 +239,13 @@ def main():
             sci = differential(np.median(excess(h, z[:, :16], span), axis=1))
             pred = (sm-sci)[:, AP].mean(1) * scale
             print("Span, trim, model, observed:", span, cut, pred[core].mean(),
-                  -excess(h, flux, span)[core].mean()*scale)
+                  -excess(h, flux + sky, span)[core].mean()*scale)
     with (OUTPUT / "series.csv").open("w") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["jd_utc", "hours", "col", "row", "peak_col", "peak_row", "on_detector",
-                    "loss_pct", "raw_pct", "peer_pct", "residual_pct"] +
+                    "sap_pct", "loss_pct", "raw_pct", "peer_pct", "residual_pct"] +
                    [f"smear_e_s_pix_{x}" for x in COL])
-        w.writerows(np.c_[utc, h, xy, px, on, target, model, peer, target-model, smear])
+        w.writerows(np.c_[utc, h, xy, px, on, sap, target, model, peer, target-model, smear])
     plot(h, xy, smear, target, model, peer)
 
 

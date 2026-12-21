@@ -1,0 +1,23 @@
+UTC T0 2021-12-14T18:18:21.263 cached epoch minus T0 (s) 0.6961137056350708
+clean TPFs per FFI (array([5]), array([97])) max central mismatch (s) 0.0
+changed memberships vs published SAP bins 0
+SB-ident vs direct arcsec 0.0274976049580428
+nearest FFI UTC 2021-12-14T18:13:54.281 offset s -266.9822171330452 peak [1405 2056] prediction [1405.45000238 2055.80041169]
+T0 projected using nearest WCS [1405.40406574 2055.87282325]
+max px: spline vs linear 0.00020073575394015635 linear vs saved 5.113740245486355e-07
+omit SIP at nearest FFI: px error 28.256324301445417
+omit BARYCORR max px change 0.11598886231881965
+TDB as UTC max px change 0.02222234596428773
+half cadence max px change 0.09636274232453206
+epoch approximation max px change 0.0002235981415864698
+on / buffer 64 62 boundary rows [2048.34608059 2048.50483593 2058.40692109 2058.57044244]
+full strip vs saved identical peaks 64 mean dx dy [ 0.0222687  -0.03684285]
+radial px median / max 0.3849018849922241 0.6970098338577569 published linear max 0.6970787602334412
+saved inferred column max abs error 0.6884143009726813
+fit px/h and T0 [[-6.10811085e-01  9.90734035e-01]
+ [ 1.40547933e+03  2.05597236e+03]] predicted T0 offset px 0.12478571642221523
+held out 28 max px vs Horizons / measured 0.16486126323951453 0.821839517040765
+post-edge max at row 2058 26 first 26 max |dx| 0.8530172318496625
+buffer local core minus shoulders DN 50632.52843237705
+smear local core minus shoulders DN 160.57530737704917
+virtual local core minus shoulders DN 60.294825819672134
