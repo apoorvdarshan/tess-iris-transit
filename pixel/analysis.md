@@ -23,5 +23,5 @@ Fit a pixel-integrated Gaussian to the out-of-window median image in columns 140
 Reproduce offline from the sector extract prepared by the archive script. The original direct FITS run and this extracted version gave identical CSV hashes:
 
 ```sh
-uv run --offline --no-project --python 3.13 --with-requirements /Users/apoorvdarshan/iris-review-20261221/requirements.txt python /Users/apoorvdarshan/iris-review-20261221/pixel/contrast.py
+uv run --offline --no-project --python 3.13 --with-requirements requirements.txt python pixel/contrast.py
 ```

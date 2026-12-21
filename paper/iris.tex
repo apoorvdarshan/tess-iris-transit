@@ -1,14 +1,16 @@
 \documentclass{aastex702}
 \shorttitle{An apparent transit from (7) Iris}
-\shortauthors{Private draft}
+\shortauthors{A. Darshan}
+\received[]{Preprint, 21 December 2026; not peer reviewed}
 \begin{document}
 \title{An Apparent Transit of TIC 27550937 Linked to Asteroid (7) Iris over 300 TESS Pixels Away}
-\author{Private draft for author review}
-\affiliation{Authorship and affiliation pending}
-\email{pending@example.invalid}
+\author[orcid=0009-0006-8989-0151]{Apoorv Darshan}
+\affiliation{Independent researcher, India}
+\email{apoorvdarshan@gmail.com}
 
 \begin{abstract}
-On 2021 December 14, TESS recorded a 1.90\% dip in TIC 27550937.
+On 2021 December 14, the mean central flux of TIC 27550937 in TESS
+data fell 1.90\% below its local baseline.
 Asteroid (7) Iris was crossing the upper buffer of the same detector,
 313 rows from the stellar aperture. The brightest changing pixel along
 the detector edge follows the spacecraft-based ephemeris to within
@@ -52,7 +54,8 @@ center in 16 hr steps across the sector, requiring at least 75 inner
 cadences and 150 on each side. The 32 other windows gave a standard
 deviation of 0.14 percentage points and a maximum loss of 0.19\%.
 This scatter describes variability between windows. The catalog
-selection precludes a blind significance test.
+selection precludes a blind significance test. The central contrast
+differs from the catalog depth of 16,640 ppm.
 
 To cancel any additive column offset, I subtracted the mean of rows
 1740 and 1745--1748 from the mean of rows 1742--1743 in each column.
@@ -115,7 +118,7 @@ implying a net loss of 1.420, compared with 1.446 measured in the
 aperture before sky subtraction. The raw-to-calibrated difference
 includes other processing steps and measures the net calibration change.
 
-For a check using raw images alone to estimate the loss, I averaged
+To estimate the loss from raw images, I averaged
 five two-minute target samples per full-frame exposure in spacecraft
 time. Restoring the sky before comparison gives a deficit of 1.927\%
 over 16 exposures, relative to the sky-subtracted baseline.
@@ -150,6 +153,8 @@ The motion, common correction and disappearance of the dip in
 same-column photometry strongly favor an Iris-related artifact in
 Sector 46. A smaller stellar signal remains possible. The origin of
 the excess charge and of other dips on this star remains unresolved.
+The \href{https://github.com/apoorvdarshan/tess-iris-transit}{analysis
+code and data tables} include archive checksums and the Horizons query result.
 
 \begin{acknowledgments}
 This work uses TESS observations from MAST at STScI

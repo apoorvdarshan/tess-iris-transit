@@ -1,6 +1,6 @@
 # Did (7) Iris cause the apparent transit of TIC 27550937?
 
-**Private research draft, 21 December 2026.** The apparent 1.90% dip is consistent with a moving error in the correction applied to two detector columns. The source passed more than 300 pixels from the star. The result concerns one event in TESS Sector 46.
+**Preprint · Apoorv Darshan · 21 December 2026 · No peer review.** The apparent 1.90% dip is consistent with an excessive correction applied to two detector columns as asteroid (7) Iris passed 313 rows from the star. The result concerns one event in TESS Sector 46.
 
 [Read the research note](paper/iris.pdf) · [Edit the AASTeX source](paper/iris.tex) · [Figure data](paper/series.csv) · [Control windows](paper/controls.csv) · [Column comparisons](paper/sweep.csv)
 
@@ -21,10 +21,11 @@ uv run --no-project --python 3.13 --with-requirements requirements.txt python pi
 uv run --no-project --python 3.13 --with-requirements requirements.txt python collateral.py --download
 ```
 
-The archive command fetches approximately 292 MB, with SHA-256 checks on five complete two-minute target pixel files and 97 pairs of raw image headers and byte ranges. The last command checks two more ranges (31 MB) from the two-minute collateral product. No credentials are required. The offline ZIP and caches are kept locally, outside Git. After one successful run, skip the archive command, omit `--download` from the last command and use `uv run --offline` to regenerate the measurements, figure and five CSV files. The supplementary geometry audit also uses the original survey cache. To rebuild the principal extract from that cache:
+The archive command fetches approximately 292 MB, with SHA-256 checks on five complete two-minute target pixel files and 97 pairs of raw image headers and byte ranges. The last command checks two more ranges (31 MB) from the two-minute collateral product. No credentials are required. After one successful run, skip the archive command, omit `--download` from the last command and use `uv run --offline` to regenerate the measurements, figure and five CSV files. Keep the full cache to rerun the supplementary geometry audit. Run these checks from the same directory:
 
 ```sh
-uv run --offline --no-project --python 3.13 --with-requirements requirements.txt python archive.py --snapshot /Users/apoorvdarshan/planet-hunt-20261221
+uv run --offline --no-project --python 3.13 --with-requirements requirements.txt python -m controls.geometry
+python3 -m unittest test_results
 ```
 
 The [raw image inventory](inputs/iris.csv) and [target image inventory](inputs/iris_peers.csv) pin the public products. The local snapshot mode checks raw strip bytes and cached header identifiers. A separate public archive retrieval verified every header range and data checksum. Use normal Python mode so verification assertions remain enabled.
@@ -40,12 +41,10 @@ The [Horizons response](inputs/horizons.json) records JPL solution 144 for (7) I
 - **Motion.** The sweep uses the 18 columns from 1397 to 1416 outside the aperture pair. Its correlation is calculated across the full time-by-column array. The same exposures enter both products. No independence or false-alarm probability is inferred from the shifts or reversals.
 - **Independent methods.** The additional checks in this directory are internal robustness tests. The same spacecraft supplied the measurements. They provide neither independent observations nor peer review.
 
-## Preparation and credit
+## Citation and credit
 
-The [NASA SciX publication check](literature/IRIS-SCIX.md) records the identifiers, search terms and results checked on 21 December 2026. Repeat the search before submission.
+Darshan, Apoorv (2026). *An Apparent Transit of TIC 27550937 Linked to Asteroid (7) Iris over 300 TESS Pixels Away*. [Preprint](paper/iris.pdf). [ORCID](https://orcid.org/0009-0006-8989-0151). The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original TESS and JPL products retain their source terms.
 
-The earlier [Planet Hunters TESS comment by mase22](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2112/2327374?comment=3819828) identifies the detector symptom in January 2022. TESS documentation describes the general issue. The narrow contribution under consideration is the association with (7) Iris and the quantitative reconstruction of this specific dip. Priority remains unverified. The original search and its priority correction are preserved separately in `/Users/apoorvdarshan/planet-hunt-20261221` and `/Users/apoorvdarshan/planet-priority-20261221`.
+The [Planet Hunters TESS comment by mase22](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2112/2327374?comment=3819828) identified the detector symptom in January 2022. TESS documentation describes the general issue. This analysis links the event to (7) Iris and estimates the loss using other pixels. The [literature search](literature/IRIS-SCIX.md) cannot establish absolute priority. OpenAI GPT-6.3 Astra via OpenCode assisted with research, analysis code, interpretation, plots and writing.
 
-The PDF uses [AASTeX 7.0.2](https://journals.aas.org/aastex-package-for-manuscript-preparation/). To rebuild, place the official class beside the source and run `tectonic iris.tex` from `/Users/apoorvdarshan/iris-review-20261221/paper`. The official [archive](https://journals.aas.org/wp-content/uploads/2026/06/aastex702.zip) used here had SHA-256 `008ed27b62a3b1689a256a53893df05080cd01b754b206f4833f864cb16fc25f`.
-
-**Hold for human review.** No person is listed as an author yet. A human author needs to review the work, verify the claims and citations, accept responsibility, supply accurate authorship, affiliation and email, and confirm the disclosure covers the tools used across the study. Review the [AAS LLM policy](https://journals.aas.org/manuscript-preparation/) and [Research Note rules](https://journals.aas.org/research-note-preparation-guidelines/) at that time. The current rules allow 1,500 words including title, headings, references and caption, a maximum 150-word abstract and one figure or table. RNAAS is editorially moderated and has no formal peer review. Its [18 December notice](https://journals.aas.org/news/rnaas-to-pause-new-submissions-until-january-2027/) announced a pause until January 2027, with no fixed reopening date. No submission, public deposit or contact has been made.
+The PDF uses [AASTeX 7.0.2](https://journals.aas.org/aastex-package-for-manuscript-preparation/). To rebuild, place the official class beside the source and run `tectonic iris.tex` from `paper/`. The official [archive](https://journals.aas.org/wp-content/uploads/2026/06/aastex702.zip) used here had SHA-256 `008ed27b62a3b1689a256a53893df05080cd01b754b206f4833f864cb16fc25f`.
