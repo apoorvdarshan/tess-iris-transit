@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TESS / Iris — An apparent transit of TIC 27550937 | Apoorv Darshan</title>
+<meta name="description" content="Explore the measured light loss in TESS Sector 46 and the detector correction linked to asteroid (7) Iris, 313 rows away from TIC 27550937.">
+<meta name="author" content="Apoorv Darshan">
+<meta name="citation_title" content="An Apparent Transit of TIC 27550937 Linked to Asteroid (7) Iris over 300 TESS Pixels Away">
+<meta name="citation_author" content="Darshan, Apoorv">
+<meta name="citation_publication_date" content="2026/12/21">
+<meta name="citation_pdf_url" content="https://apoorvdarshan.github.io/tess-iris-transit/paper/iris.pdf">
+<link rel="canonical" href="https://apoorvdarshan.github.io/tess-iris-transit/">
+<link rel="icon" href="site/iris.svg">
+<link rel="stylesheet" href="site/style.css">
+<script src="site/chart.js" defer></script>
+<header>
+  <strong><img src="site/iris.svg" alt="" width="64" height="64">TESS / Iris</strong>
+  <nav><a href="https://apoorvdarshan.com">Apoorv Darshan ↗</a><a href="https://github.com/apoorvdarshan/tess-iris-transit">GitHub ↗</a></nav>
+</header>
+<main>
+  <section>
+    <h1>A transit traced to an asteroid</h1>
+    <p>TESS recorded a 1.90% dip in the light of TIC&nbsp;27550937. The likely cause was asteroid (7)&nbsp;Iris crossing the same detector columns, 313&nbsp;rows away.</p>
+    <div class="links"><a href="paper/iris.pdf">Read preprint ↗</a><a href="paper/series.csv" download>Data CSV ↓</a></div>
+    <small>21 December 2026 · Not peer reviewed</small>
+  </section>
+  <figure>
+    <div class="switch" hidden>
+      <button aria-pressed="true">Flux loss</button><button aria-pressed="false">Residual</button>
+      <span>Sector 46</span>
+    </div>
+    <a id="fallback" href="paper/iris.jpg"><img src="paper/iris.jpg" alt="The smear signal moves across the aperture as the measured loss rises. The raw estimate follows the loss."></a>
+    <svg id="plot" xmlns="http://www.w3.org/2000/svg" role="img" hidden></svg>
+    <figcaption aria-live="polite"></figcaption>
+  </figure>
+</main>
+<details>
+  <summary>How the detector changed the signal</summary>
+  <div class="explain">
+    <p>TESS corrects for light collected while the detector reads out. The correction applies to an entire column. As Iris moved along the detector edge, the correction increased first in column 1406, then in 1405. Both columns contain light from the star.</p>
+    <p>Comparing the star with nearby pixels in those same columns reduced the dip from 1.90% to 0.037%. The same test recovered 1.88 percentage points of a simulated 1.90% stellar dip. A smaller real signal remains possible.</p>
+    <p>The plot uses 97 ten-minute exposures. Time is relative to the catalog center. In the shaded interval (±1.368 hours), the loss before sky subtraction averaged 1.927%. Raw pixels predicted 2.015%. The residual is the measured loss minus that estimate. The 1.90% figure uses two-minute data after sky subtraction.</p>
+    <p><a href="https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2112/2327374?comment=3819828">Planet Hunters volunteer mase22</a> flagged a possible detector issue in 2022. This preprint investigates the role of Iris in that event. AI assistance with research, code, interpretation, plotting and writing is disclosed in the paper.</p>
+    <p><a href="https://github.com/apoorvdarshan/tess-iris-transit#reproduce-the-measurements">Reproduce the analysis</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Paper: CC BY 4.0</a> · <a href="https://orcid.org/0009-0006-8989-0151">ORCID</a></p>
+  </div>
+</details>
+<footer><span>TESS · 14 December 2021</span><span id="visits" title="One visit per browser per day using local storage"></span></footer>
+</html>
