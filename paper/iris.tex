@@ -1,0 +1,158 @@
+\documentclass{aastex702}
+\shorttitle{An apparent transit from (7) Iris}
+\shortauthors{Private draft}
+\begin{document}
+\title{An Apparent TESS Transit of TIC 27550937 from Asteroid (7) Iris More Than 300 Pixels Away}
+\author{Private draft for author review}
+\affiliation{Authorship and affiliation pending}
+\email{pending@example.invalid}
+
+\begin{abstract}
+On 2021 December 14, TESS recorded a 1.90\% dip in TIC 27550937.
+Asteroid (7) Iris was crossing the upper buffer of the same detector,
+313 rows from the stellar aperture. The brightest changing pixel along
+the detector edge follows the spacecraft-based ephemeris to within
+0.70 pixel in all 64 images with the predicted center on the detector.
+Excess charge in the smear measurements tracks the moving source.
+An estimate from raw rows far from the star predicts a 2.02\% loss;
+pixels in three other target images predict 1.92\%. The evidence
+indicates that an excessive column correction accounts for the dip.
+Vetting isolated transit candidates for moving objects can therefore
+require inspecting the ends of the detector columns even when the
+stellar image shows no local crossing.
+\end{abstract}
+
+\section{A dip shared by distant pixels}
+
+The community candidate CTOI 27550937.01 has a reported center of
+BTJD 2563.268 and duration of 3.8 hr on
+\href{https://exofop.ipac.caltech.edu/tess/target.php?id=27550937}{ExoFOP}.
+BTJD is BJD$_{\rm TDB}-2{,}457{,}000$. On 2022 January 31,
+\href{https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2112/2327374?comment=3819828}{Planet Hunters TESS participant mase22}
+already noted that the background darkened down the center of the
+image and suggested a detector problem. This event was among the
+193 single events remaining in the search by \citet{mcbee}.
+Its unusual spatial pattern motivated a retrospective check of the
+entire column.
+
+A passing asteroid can raise the local background estimate and cause
+an apparent dip \citep{cassese}. Another route is possible on a
+shutterless detector. TESS corrects each column for charge accumulated
+during readout. A bright source near the edge can increase the
+estimated correction and depress the calibrated flux at distant rows
+in that column \citep{drn}. The following test uses Sector 46,
+camera 1, CCD 1 and one-based detector coordinates.
+
+The four aperture pixels occupy columns 1405--1406 and rows 1742--1743.
+I averaged the sky-subtracted aperture pixels at unflagged two-minute
+cadences. I define loss as the mean deficit within 1.368 hr of the
+catalog center relative to a line fitted between 2.47 and 8 hr on
+either side, divided by the median flux in those outer intervals.
+The inner and outer boundaries correspond to 0.36 and 0.65 times the
+catalog duration. The loss was 1.90\%. For comparison I shifted the
+center in 16 hr steps across the sector, requiring at least 75 inner
+cadences and 150 on each side. The 32 other windows gave a standard
+deviation of 0.14 percentage points and a maximum loss of 0.19\%.
+This scatter measures variability between windows, not uncertainty
+in the detector model. The catalog selection precludes a blind
+significance test.
+
+\section{A moving source at the edge}
+
+I used 97 consecutive ten-minute raw full-frame images and hourly
+\href{https://ssd.jpl.nasa.gov/horizons/}{JPL Horizons} astrometric
+positions of (7) Iris as seen from TESS (observer \texttt{500@-95}).
+I removed the barycentric correction from each image midpoint,
+converted to UTC, interpolated the coordinates and applied the image
+world coordinate system. In each image I located the largest positive
+deviation from the temporal median of each pixel in columns 1381--1430,
+rows 2019--2058. This strip includes the upper buffer (2049--2058).
+In 64 images the predicted center lay in the strip, including 62 in
+the buffer. The maximum separation between the peak and prediction
+was 0.70 pixel. Nearest the event center the prediction was
+$(1405.45,2055.80)$ and the peak was $(1405,2056)$. Iris crossed the
+aperture columns near hour zero. The strongest smear signal occurred
+later, at $+2.59$ hr, in column 1404, outside the aperture.
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.94\linewidth]{iris.jpg}
+\caption{(a) Excess signal in the smear rows. The dashed line gives
+the predicted column of Iris, extrapolating the image coordinates
+beyond the buffer after approximately $+2.6$ hr. White lines bracket
+the aperture columns. (b) The measured deficit (points) and estimates
+from raw rows (solid) and other target images (dashed). (c) Residual
+after subtracting the raw estimate. Shading marks the averaging
+interval. Positive values indicate lost flux.}
+\label{fig:iris}
+\end{figure}
+
+\section{Can the column signal explain the amplitude?}
+
+I matched the two-minute data to the raw exposures in spacecraft time,
+averaging four or five cadences per exposure. The resulting loss
+was 1.904\% over 16 exposures. For each column I converted raw counts to rates with the
+header gain and live time and measured the excess in the median of
+smear rows 2059--2068 above the fitted baseline. To allow for extra
+charge present in the science image itself, I subtracted the median
+of the individual pixel excesses in rows 2019--2034. Before differencing,
+each term was centered on its contemporaneous median across columns
+8--22 pixels from column 1405.5.
+
+Writing the centered smear and science excesses as $S$ and $C$,
+the predicted fractional loss is $\langle S-C\rangle/F_0$, averaged
+over both aperture columns, where $F_0=75.30$ electrons s$^{-1}$ per
+pixel is the median baseline aperture flux per pixel. With no fitted
+amplitude or time shift this gives 2.015\% (Figure~\ref{fig:iris}), leaving a mean
+residual of $-0.11$ percentage points. The true column pair gave the
+lowest root-mean-square residual among 49 adjacent pairs over all
+97 images. These pairs overlap. Shortening the baseline to 6 hr gives
+2.00\%; replacing the smear median with a mean after dropping the two
+extremes or with an ordinary mean gives 2.19\% and 2.44\% respectively
+on the original baseline. This calculation approximates the correction;
+it does not reconstruct the pipeline exactly.
+
+For a second estimate I used TIC 6860930, 7023421 and 21183333, whose
+images contain both affected columns hundreds of rows away. I added
+the pipeline sky back, removed each pixel's baseline and took column
+medians over rows outside each aperture and more than 2.5 rows from
+its star. I differenced the affected columns against columns more than
+three pixels from 1405.5. For the mean reference deficit $D$ and
+target sky excess $\Delta B$ above its baseline, the predicted loss
+$(D+\Delta B)/F_0$ is 1.92\%. The plus sign accounts for subtraction
+of this sky in the target photometry. These images share calibration.
+
+Finally I excluded both target columns and compared the other 18
+columns covered by these images and TIC 27550916. I estimated the
+changing correction outside their apertures from raw count rates
+minus calibrated rates with sky restored. After median centering
+each column over time and each exposure across columns, the correlation
+with raw smear rates was 0.973, versus $-0.185$ in reversed time order.
+The unshifted, forward sequence minimized the mismatch among 30 column
+offsets tested in both directions.
+
+The moving peak, the timing of the smear excess and the common deficit
+in distant pixels support a calibration origin for the Sector 46 event.
+A smaller coincident stellar signal could remain. The test does not
+determine the origin of other events on this star or how frequently
+such crossings affect TESS candidates.
+
+\begin{acknowledgments}
+This work uses TESS observations from MAST at STScI
+(\href{https://doi.org/10.17909/zq8d-s549}{target pixels};
+\href{https://doi.org/10.17909/8dc9-qq26}{raw frames}).
+NASA's Explorer Program funds US participation in TESS. AURA operates
+STScI under NASA contract NAS5-26555. OpenAI GPT-6.3 Astra via OpenCode
+was used for research, analysis code, interpretation, plotting and
+manuscript drafting \citep{ai}.
+\end{acknowledgments}
+\facilities{TESS}
+\software{Astropy, NumPy, Matplotlib, JPL Horizons}
+
+\begin{thebibliography}{}
+\bibitem[Cassese et al.(2026)]{cassese} Cassese, B., Vega, J., Yahalomi, D. A., et al. 2026, AJ, 171, 136, \href{https://doi.org/10.3847/1538-3881/ae346a}{doi:10.3847/1538-3881/ae346a}
+\bibitem[Fausnaugh et al.(2022)]{drn} Fausnaugh, M. M., Burke, C. J., Caldwell, D. A., et al. 2022, \href{https://ntrs.nasa.gov/citations/20220002057}{TESS Data Release Notes: Sector 46, DR66}, NASA/TM--20220002057
+\bibitem[McBee(2026)]{mcbee} McBee, J. 2026, RNAAS, 10, 347, \href{https://doi.org/10.3847/2515-5172/aec2b9}{doi:10.3847/2515-5172/aec2b9}
+\bibitem[OpenAI(2026)]{ai} OpenAI 2026, GPT-6.3 Astra, language model, accessed via OpenCode, December 21
+\end{thebibliography}
+\end{document}
