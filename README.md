@@ -2,7 +2,7 @@
 
 **Preprint · Apoorv Darshan · 21 December 2026 · No peer review.** The apparent 1.90% dip is consistent with an excessive correction applied to two detector columns as asteroid (7) Iris passed 313 rows from the star. The result concerns one event in TESS Sector 46.
 
-[Explore the light curve](https://apoorvdarshan.github.io/tess-iris-transit/) · [Preprint PDF](paper/iris.pdf) · [Zenodo record](https://doi.org/10.5281/zenodo.25481443) · [AASTeX source](paper/iris.tex) · [Figure data](paper/series.csv) · [Control windows](paper/controls.csv) · [Column comparisons](paper/sweep.csv)
+[Explore the light curve](https://tess-iris-transit.apoorvdarshan.com/) · [Preprint PDF](paper/iris.pdf) · [Zenodo record](https://doi.org/10.5281/zenodo.25481443) · [AASTeX source](paper/iris.tex) · [Figure data](paper/series.csv) · [Control windows](paper/controls.csv) · [Column comparisons](paper/sweep.csv)
 
 The main test subtracts off-star rows separately in each detector column. It reduces the dip to 0.037%, while recovering 1.878 percentage points of an injected 1.90% stellar dip. [Pixel tests](pixel/analysis.md) · [Two-minute calibration data](paper/collateral.csv) · [Geometry audit](controls/NOTE.md) · [Prior work](literature/notes.md) · [Review of the earlier survey estimates](review/photometry.md)
 

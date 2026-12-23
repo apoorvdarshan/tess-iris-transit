@@ -75,7 +75,7 @@ async function load() {
 }
 
 async function visits() {
-  if (location.origin !== 'https://apoorvdarshan.github.io') return
+  if (location.origin !== 'https://tess-iris-transit.apoorvdarshan.com') return
   const key = 'tess-iris-transit:visit'
   const day = new Date().toISOString().slice(0,10)
   let method = 'GET'
